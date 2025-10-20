@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp chúc mừng 20/10</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            padding: 20px;
+        }
+
+        .card-container {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 450px;
+            height: 550px;
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .card.open {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-front {
+            background: linear-gradient(-45deg, #ff6b9d 0%, #c44569 50%, #ff85b3 100%);
+            background-size: 400% 400%;
+            color: white;
+            cursor: pointer;
+            border: 3px solid white;
+            animation: gradientShift 8s ease infinite, float 3s ease-in-out infinite;
+        }
+
+        .card-front:hover {
+            transform: scale(1.05);
+            box-shadow: 0 30px 80px rgba(255, 107, 157, 0.5);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .card-back {
+            background: linear-gradient(180deg, #fff5f7 0%, #ffe4e9 100%);
+            transform: rotateY(180deg);
+            position: relative;
+            overflow: hidden;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .front-content {
+            text-align: center;
+            user-select: none;
+        }
+
+        .front-content h1 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        .front-content p {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .click-text {
+            font-size: 16px;
+            opacity: 0.9;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Hoa hồng - ở giữa trên */
+        .rose-bouquet {
+            position: relative;
+            height: 140px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            z-index: 5;
+        }
+
+        .rose {
+            position: absolute;
+            font-size: 50px;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+        }
+
+        .rose-center { 
+            top: 0; 
+            left: 50%; 
+            transform: translateX(-50%);
+            animation: fadeInScale 1s ease-out;
+        }
+        .rose-1 { 
+            top: 20px; 
+            left: 30%; 
+            animation: fadeInScale 1s ease-out 0.1s both;
+        }
+        .rose-2 { 
+            top: 20px; 
+            right: 30%; 
+            animation: fadeInScale 1s ease-out 0.2s both;
+        }
+        .rose-3 { 
+            top: 60px; 
+            left: 10%; 
+            font-size: 40px;
+            animation: fadeInScale 1s ease-out 0.3s both;
+        }
+        .rose-4 { 
+            top: 60px; 
+            right: 10%; 
+            font-size: 40px;
+            animation: fadeInScale 1s ease-out 0.4s both;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Lời chúc */
+        .message-box {
+            text-align: center;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .message-box h2 {
+            font-size: 36px;
+            color: #e91e63;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-out 0.8s both;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            letter-spacing: 2px;
+        }
+
+        .message-box p {
+            font-size: 16px;
+            color: #c2185b;
+            line-height: 2;
+            animation: fadeInUp 1s ease-out 1s both;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .hearts {
+            font-size: 28px;
+            margin-top: 20px;
+            animation: pulse 1.5s infinite 1.2s both;
+            letter-spacing: 10px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #ffd700;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .sparkle-1 { top: 80px; right: 60px; animation: twinkle 1.5s infinite; }
+        .sparkle-2 { bottom: 200px; left: 60px; animation: twinkle 1.5s infinite 0.5s; }
+        .sparkle-3 { top: 300px; right: 80px; animation: twinkle 1.5s infinite 1s; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .instruction {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="card-container">
+            <div class="card" id="card">
+                <!-- Mặt trước thiệp -->
+                <div class="card-face card-front">
+                    <div class="front-content">
+                        <h1>💝</h1>
+                        <p>THIỆP CHÚC MỪNG</p>
+                        <p class="click-text">👆 Nhấn để mở 👆</p>
+                    </div>
+                </div>
+
+                <!-- Mặt sau thiệp -->
+                <div class="card-face card-back">
+                    <div class="sparkle sparkle-1"></div>
+                    <div class="sparkle sparkle-2"></div>
+                    <div class="sparkle sparkle-3"></div>
+
+                    <div class="rose-bouquet">
+                        <div class="rose rose-center">🌹</div>
+                        <div class="rose rose-1">🌹</div>
+                        <div class="rose rose-2">🌹</div>
+                        <div class="rose rose-3">🌹</div>
+                        <div class="rose rose-4">🌹</div>
+                    </div>
+
+                    <div class="message-box">
+                        <h2>🎉 CHÚC MỪNG 20/10 🎉</h2>
+                        <p>Chúc bạn một ngày thật tuyệt vời</p>
+                        <p>Luôn xinh đẹp và hạnh phúc</p>
+                        <p>Những ước mơ sẽ trở thành hiện thực</p>
+                        <div class="hearts">❤️ 💕 ❤️</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="instruction">
+            Nhấn vào thiệp để xem bó hoa hồng và lời chúc
+        </div>
+    </div>
+
+    <script>
+        const card = document.getElementById('card');
+        card.addEventListener('click', function() {
+            this.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>

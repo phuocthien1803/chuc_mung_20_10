@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp chúc mừng 20/10</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe4e9 0%, #f8bbd0 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+
+        .card-container {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 600px;
+            height: 450px;
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .card.open {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-front {
+            background: linear-gradient(-45deg, #ff6b9d 0%, #c44569 50%, #ff85b3 100%);
+            background-size: 400% 400%;
+            color: white;
+            border: 3px solid white;
+            animation: gradientShift 8s ease infinite, float 3s ease-in-out infinite;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-front:hover {
+            transform: scale(1.05);
+            box-shadow: 0 30px 80px rgba(255, 107, 157, 0.5);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .front-content {
+            text-align: center;
+            user-select: none;
+        }
+
+        .front-content h1 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite, spin 3s linear infinite;
+        }
+
+        .front-content p {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .click-text {
+            font-size: 16px;
+            opacity: 0.9;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotateZ(0deg); }
+            100% { transform: rotateZ(360deg); }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+
+        /* Mặt sau thiệp */
+        .card-back {
+            background: linear-gradient(135deg, #fef5f7 0%, #ffe4ec 100%);
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            padding: 30px;
+        }
+
+        /* Hoa trang trí xung quanh */
+        .decoration-flowers {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .deco-flower {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.7;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .deco-1 { top: 20px; left: 30px; animation: fadeInScale 1s ease-out, sway 3s ease-in-out infinite; }
+        .deco-2 { top: 40px; right: 40px; animation: fadeInScale 1s ease-out 0.1s both, sway 3s ease-in-out infinite 0.1s; }
+        .deco-3 { bottom: 50px; left: 60px; animation: fadeInScale 1s ease-out 0.2s both, sway 3s ease-in-out infinite 0.2s; }
+        .deco-4 { bottom: 80px; right: 50px; animation: fadeInScale 1s ease-out 0.3s both, sway 3s ease-in-out infinite 0.3s; }
+        .deco-5 { top: 200px; right: 30px; font-size: 35px; animation: fadeInScale 1s ease-out 0.4s both, sway 3s ease-in-out infinite 0.4s; }
+        .deco-6 { bottom: 150px; left: 20px; font-size: 35px; animation: fadeInScale 1s ease-out 0.5s both, sway 3s ease-in-out infinite 0.5s; }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            50% { transform: translateX(8px) rotate(2deg); }
+        }
+
+        /* Phần chữ chính giữa */
+        .text-section {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 450px;
+        }
+
+        .text-content {
+            position: relative;
+        }
+
+        .greeting {
+            font-size: 36px;
+            color: #e91e63;
+            font-weight: bold;
+            margin-bottom: 5px;
+            animation: fadeInDown 1s ease-out 0.8s both;
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+
+        .title {
+            font-size: 24px;
+            color: #c2185b;
+            font-weight: bold;
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease-out 1s both;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .message {
+            font-size: 13px;
+            color: #d81b60;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            animation: fadeInUp 1s ease-out 1.2s both;
+            text-align: center;
+        }
+
+        .hearts-main {
+            font-size: 32px;
+            margin-top: 25px;
+            animation: pulse 1.5s infinite 1.5s;
+            letter-spacing: 12px;
+            margin-left: -12px;
+        }
+
+        .hearts-decoration {
+            font-size: 24px;
+            margin: 15px 0;
+            animation: pulse 1.5s infinite 1.7s;
+            letter-spacing: 8px;
+            margin-left: -8px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #ffd700;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .sparkle-1 { top: 60px; right: 100px; animation: twinkle 1.5s infinite; }
+        .sparkle-2 { bottom: 120px; left: 80px; animation: twinkle 1.5s infinite 0.5s; }
+        .sparkle-3 { top: 200px; right: 50px; animation: twinkle 1.5s infinite 1s; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        /* Pháo hoa */
+        .fireworks {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .instruction {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="card-container">
+            <div class="card" id="card">
+                <!-- Mặt trước thiệp -->
+                <div class="card-face card-front">
+                    <div class="front-content">
+                        <h1>💝</h1>
+                        <p>THIỆP CHÚC MỪNG</p>
+                        <p class="click-text">👆 Nhấn để mở 👆</p>
+                    </div>
+                </div>
+
+                <!-- Mặt sau thiệp -->
+                <div class="card-face card-back">
+                    <div class="decoration-flowers">
+                        <div class="deco-flower deco-1">🌹</div>
+                        <div class="deco-flower deco-2">🌹</div>
+                        <div class="deco-flower deco-3">🌹</div>
+                        <div class="deco-flower deco-4">🌹</div>
+                        <div class="deco-flower deco-5">🌹</div>
+                        <div class="deco-flower deco-6">🌹</div>
+                    </div>
+
+                    <div class="sparkle sparkle-1"></div>
+                    <div class="sparkle sparkle-2"></div>
+                    <div class="sparkle sparkle-3"></div>
+
+                    <!-- Phần chữ giữa -->
+                    <div class="text-section">
+                        <div class="text-content">
+                            <div class="greeting">💕 Chúc mừng 💕</div>
+                            <div class="title">Ngày Phụ nữ Việt Nam</div>
+                            <div class="hearts-decoration">❤️ 💕 ❤️</div>
+                            <div class="message">
+                                Ngày Phụ nữ Việt Nam là ngày để tôi ghi nhận những đóng góp to lớn của em.
+                            </div>
+                            <div class="message">
+                                Em là người đẹp, hiền từ và luôn yêu thương gia đình.
+                            </div>
+                            <div class="message">
+                                Chúc em luôn vui, luôn đẹp và hạnh phúc.
+                            </div>
+                            <div class="hearts-main">❤️ 💕 ❤️</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="instruction">
+            Nhấn vào thiệp để xem bó hoa và lời chúc
+        </div>
+    </div>
+
+    <div class="fireworks" id="fireworks"></div>
+
+    <script>
+        const card = document.getElementById('card');
+        const fireworksContainer = document.getElementById('fireworks');
+        let isOpen = false;
+
+        function createFirework(x, y) {
+            const colors = ['#ff1744', '#f50057', '#d500f9', '#651fff', '#2979f3', '#00b0ff', '#00e5ff', '#1de9b6', '#00e676', '#76ff03', '#ffd600', '#ffea00', '#ffc400', '#ff9100', '#ff3d00'];
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 8 + 4;
+                const angle = (Math.PI * 2 * i) / 30;
+                const velocity = Math.random() * 8 + 4;
+                
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.boxShadow = `0 0 ${size * 2}px ${particle.style.background}`;
+                
+                fireworksContainer.appendChild(particle);
+                
+                let posX = x;
+                let posY = y;
+                let vx = Math.cos(angle) * velocity;
+                let vy = Math.sin(angle) * velocity;
+                let life = 1;
+                
+                const animate = () => {
+                    life -= 0.02;
+                    vx *= 0.98;
+                    vy *= 0.98;
+                    vy += 0.1; // gravity
+                    
+                    posX += vx;
+                    posY += vy;
+                    
+                    particle.style.left = posX + 'px';
+                    particle.style.top = posY + 'px';
+                    particle.style.opacity = life;
+                    
+                    if (life > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        particle.remove();
+                    }
+                };
+                
+                animate();
+            }
+        }
+
+        function triggerFireworks() {
+            // Pháo hoa chính
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const x = window.innerWidth * (0.2 + i * 0.15);
+                    const y = window.innerHeight * 0.25;
+                    createFirework(x, y);
+                }, i * 150);
+            }
+
+            // Pháo hoa random
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const randomX = Math.random() * window.innerWidth;
+                    const randomY = Math.random() * window.innerHeight * 0.7;
+                    createFirework(randomX, randomY);
+                }, 800 + i * 200);
+            }
+        }
+
+        card.addEventListener('click', function() {
+            this.classList.toggle('open');
+            if (!isOpen) {
+                isOpen = true;
+                triggerFireworks();
+            } else {
+                isOpen = false;
+                fireworksContainer.innerHTML = '';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Chúc Mừng 20/10 🌸</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #ffb6c1, #ffd6e7, #fff);
+      font-family: "Segoe UI", Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card-container {
+      perspective: 1000px;
+      width: 100%;
+      max-width: 450px;
+      height: 550px;
+      position: relative;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 1s ease;
+    }
+
+    .card.open { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    .card-front {
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      cursor: pointer;
+      flex-direction: column;
+      transition: transform 0.3s ease;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .card-front:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255, 192, 203, 0.6);
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .card-back {
+      background: linear-gradient(180deg, #fff5f7 0%, #ffe4e9 100%);
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 40px 20px;
+      position: relative;
+    }
+
+    /* Hoa hồng */
+    .rose-bouquet {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      height: 120px;
+      position: relative;
+    }
+    .rose {
+      font-size: 48px;
+      margin: 0 10px;
+      opacity: 0;
+      animation: bloom 1s forwards;
+    }
+    .rose:nth-child(1) { animation-delay: 0.2s; }
+    .rose:nth-child(2) { animation-delay: 0.4s; }
+    .rose:nth-child(3) { animation-delay: 0.6s; }
+    .rose:nth-child(4) { animation-delay: 0.8s; }
+    .rose:nth-child(5) { animation-delay: 1s; }
+
+    @keyframes bloom {
+      from { transform: scale(0.3); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Lời chúc */
+    .message-box {
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: fadeIn 2s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message-box h2 {
+      font-size: 34px;
+      color: #e91e63;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .message-box p {
+      font-size: 16px;
+      color: #c2185b;
+      line-height: 1.8;
+      font-style: italic;
+    }
+
+    .hearts {
+      font-size: 26px;
+      margin-top: 15px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      background: gold;
+      opacity: 0.9;
+      border-radius: 50%;
+      animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    .instruction {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-top: 20px;
+      font-style: italic;
+    }
+
+    /* Hiệu ứng tim bay */
+    .flying-heart {
+      position: absolute;
+      font-size: 20px;
+      animation: fly 3s linear forwards;
+    }
+
+    @keyframes fly {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-200px) scale(0.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div class="card-container">
+      <div class="card" id="card">
+        <div class="card-face card-front">
+          <h1>💐</h1>
+          <h2>THIỆP CHÚC MỪNG 20/10</h2>
+          <p>💖 Nhấn để mở 💖</p>
+        </div>
+
+        <div class="card-face card-back">
+          <div class="rose-bouquet">
+            <div class="rose">🌹</div>
+            <div class="rose">🌹</div>
+            <div class="rose">🌹</div>
+            <div class="rose">🌹</div>
+            <div class="rose">🌹</div>
+          </div>
+
+          <div class="message-box">
+            <h2>🌸 Chúc Mừng Ngày Phụ Nữ Việt Nam 🌸</h2>
+            <p>Chúc bạn luôn rạng rỡ như những đóa hồng 🌹</p>
+            <p>Hạnh phúc, tự tin và thành công trong mọi hành trình 💪</p>
+            <p>Ngày 20/10 tràn ngập yêu thương 💕</p>
+            <div class="hearts">💗 💖 💞</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="instruction">Nhấn vào thiệp để mở, hoa sẽ nở và tim sẽ bay 💝</div>
+  </div>
+
+  <!-- Âm thanh -->
+  <audio id="openSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_64a0e13c26.mp3?filename=romantic-piano-112199.mp3"></audio>
+
+  <script>
+    const card = document.getElementById("card");
+    const sound = document.getElementById("openSound");
+
+    card.addEventListener("click", () => {
+      card.classList.toggle("open");
+      if (card.classList.contains("open")) {
+        playEffects();
+      }
+    });
+
+    function playEffects() {
+      sound.play();
+
+      // Tạo confetti
+      for (let i = 0; i < 30; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background = `hsl(${Math.random() * 360}, 100%, 70%)`;
+        confetti.style.animationDuration = 2 + Math.random() * 3 + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+      }
+
+      // Tim bay
+      for (let i = 0; i < 10; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("flying-heart");
+        heart.textContent = "💖";
+        heart.style.left = 40 + Math.random() * 20 + "%";
+        heart.style.bottom = "30px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+      }
+    }
+  </script>
+</body>
+</html>
